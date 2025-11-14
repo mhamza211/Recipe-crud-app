@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="recipeApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+</head>
+
+<body ng-controller="RecipeController">
+    <div class="container">
+        <h1 class="title">Recipe Management</h1>
+
+        <input type="text" class="input" placeholder="Search recipes by name" ng-model="searchText">
+
+        <input type="text" class="input" placeholder="Recipe Title" ng-model="form.title">
+        <input type="text" class="input" placeholder="Ingredients (comma-separated)" ng-model="form.ingredients">
+
+        <button class="btn update" ng-click="saveRecipe()">
+            {{ editIndex !== null ? 'Update Recipe' : 'Add Recipe' }}
+        </button>
+
+        <h2>Recipes</h2>
+
+        <div class="cards">
+            <div class="card" ng-repeat="r in recipes | filter:searchFilter">
+                <h3>{{ r.title }}</h3>
+                <p><strong>Ingredients:</strong> {{ r.ingredients }}</p>
+
+                <button class="btn edit" ng-click="editRecipe($index)">Edit</button>
+                <button class="btn delete" ng-click="deleteRecipe($index)">Delete</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
